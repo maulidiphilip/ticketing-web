@@ -26,7 +26,10 @@ async function AuthNav() {
   const isOrganizer = session.role === "ORGANIZER" || session.role === "ADMIN";
 
   return (
-    <div className="flex items-center gap-3 text-sm">
+    <div className="flex flex-wrap items-center justify-end gap-3 text-sm">
+      <Link href="/tickets" className="underline">
+        My tickets
+      </Link>
       <Link href="/orders" className="underline">
         My orders
       </Link>
@@ -49,7 +52,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
       <header className="border-b">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3">
           <Link href="/" className="font-semibold">
             Ticketing
           </Link>

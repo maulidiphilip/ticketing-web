@@ -68,3 +68,20 @@ export type PaymentVerification = {
   orderStatus: OrderStatus;
   paymentStatus: PaymentStatus;
 };
+
+export type TicketStatus = "VALID" | "CHECKED_IN" | "VOID";
+
+export type Ticket = {
+  id: string;
+  code: string;
+  status: TicketStatus;
+  orderId: string;
+  eventId: string;
+  eventTitle: string;
+  venue: string;
+  city: string;
+  startsAt: string;
+  ticketTypeName: string;
+  itemIndex: number;
+  checkedInAt: string | null;
+};
