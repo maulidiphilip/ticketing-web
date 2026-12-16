@@ -27,6 +27,9 @@ async function AuthNav() {
 
   return (
     <div className="flex items-center gap-3 text-sm">
+      <Link href="/orders" className="underline">
+        My orders
+      </Link>
       {isOrganizer && (
         <Link href="/organizer" className="underline">
           Organizer area
