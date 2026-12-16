@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Countdown } from "@/components/countdown";
 import { OrderActions } from "@/components/order-actions";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -47,9 +48,7 @@ async function OrderDetails({ params }: { params: Promise<{ id: string }> }) {
         <TableBody>
           {order.items.map((item) => (
             <TableRow key={item.ticketTypeId}>
-              <TableCell className="font-medium">
-                {item.ticketTypeName}
-              </TableCell>
+              <TableCell className="font-medium">{item.ticketTypeName}</TableCell>
               <TableCell>{formatMwk(item.unitPrice)}</TableCell>
               <TableCell>{item.quantity}</TableCell>
               <TableCell>{formatMwk(item.lineTotal)}</TableCell>
@@ -75,6 +74,12 @@ async function OrderDetails({ params }: { params: Promise<{ id: string }> }) {
           <p className="mt-1 text-sm">
             Your tickets have been issued for this order.
           </p>
+          <Link
+            href="/tickets"
+            className={`${buttonVariants({ size: "sm" })} mt-3`}
+          >
+            View my tickets
+          </Link>
         </div>
       )}
 
