@@ -30,3 +30,41 @@ export type TicketType = {
   quantitySold: number;
   quantityAvailable: number;
 };
+
+export type OrderStatus = "PENDING" | "PAID" | "CANCELLED" | "EXPIRED";
+
+export type OrderItem = {
+  ticketTypeId: string;
+  ticketTypeName: string;
+  quantity: number;
+  unitPrice: number;
+  lineTotal: number;
+};
+
+export type Order = {
+  id: string;
+  eventId: string;
+  eventTitle: string;
+  status: OrderStatus;
+  totalAmount: number;
+  currency: string;
+  createdAt: string;
+  expiresAt: string;
+  items: OrderItem[];
+};
+
+export type PaymentStart = {
+  orderId: string;
+  txRef: string;
+  checkoutUrl: string;
+  amount: number;
+  currency: string;
+};
+
+export type PaymentStatus = "PENDING" | "SUCCEEDED" | "FAILED" | "NEEDS_REFUND";
+
+export type PaymentVerification = {
+  orderId: string;
+  orderStatus: OrderStatus;
+  paymentStatus: PaymentStatus;
+};

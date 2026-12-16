@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { OrderForm } from "@/components/order-form";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { getEvent } from "@/lib/events";
@@ -21,6 +22,12 @@ async function EventDetails({ params }: { params: Promise<{ id: string }> }) {
 
   const started = isInPast(event.startsAt);
   const nextParam = encodeURIComponent(`/events/${event.id}`);
+  const options = ticketTypes.map((t) => ({
+    id: t.id,
+    name: t.name,
+    price: t.price,
+    quantityAvailable: t.quantityAvailable,
+  }));
 
   return (
     <div className="flex flex-col gap-8">
@@ -56,6 +63,8 @@ async function EventDetails({ params }: { params: Promise<{ id: string }> }) {
           </p>
         ) : ticketTypes.length === 0 ? (
           <p className="text-sm">Tickets are not on sale yet.</p>
+        ) : session ? (
+          <OrderForm eventId={event.id} ticketTypes={options} />
         ) : (
           <>
             <ul className="flex max-w-xl flex-col gap-3">
@@ -79,25 +88,23 @@ async function EventDetails({ params }: { params: Promise<{ id: string }> }) {
               ))}
             </ul>
 
-            {!session && (
-              <div className="max-w-xl rounded-lg border bg-muted p-4 text-sm">
-                <p>Log in or create an account to buy tickets.</p>
-                <div className="mt-3 flex gap-3">
-                  <Link
-                    href={`/login?next=${nextParam}`}
-                    className={buttonVariants({ size: "sm" })}
-                  >
-                    Log in
-                  </Link>
-                  <Link
-                    href={`/register?next=${nextParam}`}
-                    className={buttonVariants({ variant: "outline", size: "sm" })}
-                  >
-                    Create account
-                  </Link>
-                </div>
+            <div className="max-w-xl rounded-lg border bg-muted p-4 text-sm">
+              <p>Log in or create an account to buy tickets.</p>
+              <div className="mt-3 flex gap-3">
+                <Link
+                  href={`/login?next=${nextParam}`}
+                  className={buttonVariants({ size: "sm" })}
+                >
+                  Log in
+                </Link>
+                <Link
+                  href={`/register?next=${nextParam}`}
+                  className={buttonVariants({ variant: "outline", size: "sm" })}
+                >
+                  Create account
+                </Link>
               </div>
-            )}
+            </div>
           </>
         )}
       </section>
